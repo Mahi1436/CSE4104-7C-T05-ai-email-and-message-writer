@@ -220,15 +220,33 @@ The project follows a modular structure with separate frontend and backend direc
 CSE4104-7C-T05-ai-email-and-message-writer/
 │
 ├── 📁 backend/
-│   ├── config/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── services/
-│   ├── utils/
-│   ├── server.js
-│   ├── package.json
+│   ├── src/
+│   │   ├── controllers/
+│   │   │   ├── ai.controller.js
+│   │   │   ├── auth.controller.js
+│   │   │   ├── draft.controller.js
+│   │   │   ├── health.controller.js
+│   │   │   └── profile.controller.js
+│   │   │
+│   │   ├── middlewares/
+│   │   │   └── auth.middleware.js
+│   │   │
+│   │   ├── models/
+│   │   │   ├── AIRequestLog.js
+│   │   │   ├── Draft.js
+│   │   │   ├── PasswordReset.js
+│   │   │   ├── Profile.js
+│   │   │   └── User.js
+│   │   │
+│   │   └── routes/
+│   │       ├── admin.routes.js
+│   │       ├── ai.routes.js
+│   │       ├── auth.routes.js
+│   │       ├── draft.routes.js
+│   │       ├── health.routes.js
+│   │       └── profile.routes.js
+│   │
+│   ├── index.js
 │   └── .env
 │
 ├── 📁 diagrams/
@@ -241,8 +259,11 @@ CSE4104-7C-T05-ai-email-and-message-writer/
 ├── 📁 documents/
 │   ├── CSE4104-7C-T05_Proposal.pdf
 │   ├── CSE4104-7C-T05_SRS.pdf
-│   ├── CSE4104-7C-T05_SystemDesign.pdf
-│   └── CSE4104-7C-T05_UIDesign.pdf
+│   ├── CSE4104-7C-T05_SystemDesign .pdf
+│   ├── CSE4104-7C-T05_UIDesign.pdf
+│   ├── CSE4104-7C-T05_BackendProgress.pdf
+│   ├── CSE4104-7C-T05_DatabaseDesign.pdf
+│   └── CSE4104-7C-T05_APICollection.json
 │
 ├── 📁 frontend/
 │   ├── public/
@@ -257,6 +278,8 @@ CSE4104-7C-T05-ai-email-and-message-writer/
 │   │   └── main.jsx
 │   ├── package.json
 │   └── .env
+│
+├── 📁 postman/
 │
 ├── .gitignore
 ├── IMPLEMENTATION.md
@@ -443,6 +466,7 @@ All important system diagrams are available in the `diagrams/` folder.
 | [🏗️ Architecture Diagram](diagrams/CSE4104-7C-T05_ArchitectureDiagram.pdf) | 📄 PDF |
 | [🗃️ ER Diagram](diagrams/CSE4104-7C-T05_ERDiagram.pdf) | 📄 PDF |
 | [👥 Use Case Diagram](diagrams/CSE4104-7C-T05_UseCaseDiagram.pdf) | 📄 PDF |
+
 ---
 
 ## 📚 9. Project Documents
@@ -455,6 +479,10 @@ All official project documents are available in the `documents/` folder.
 | [📋 Software Requirements Specification (SRS)](documents/CSE4104-7C-T05_SRS.pdf) | PDF |
 | [🏗️ System Design Document](documents/CSE4104-7C-T05_SystemDesign%20.pdf) | PDF |
 | [🎨 UI/UX Design Document](documents/CSE4104-7C-T05_UIDesign.pdf) | PDF |
+| [⚙️ Backend Progress Report](documents/CSE4104-7C-T05_BackendProgress.pdf) | PDF |
+| [🗄️ Database Design Document](documents/CSE4104-7C-T05_DatabaseDesign.pdf) | PDF |
+| [🧪 Postman API Collection](documents/CSE4104-7C-T05_APICollection.json) | JSON |
+
 ---
 
 ## 🎯 10. Project Scope and Limitations
