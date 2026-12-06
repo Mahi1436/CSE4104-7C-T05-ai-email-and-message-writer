@@ -1,12 +1,12 @@
-import mongoose from 'mongoose'
+import mongoose from "mongoose";
 
 const passwordResetSchema = new mongoose.Schema({
-  user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
   tokenHash: { type: String, required: true },
   expiresAt: { type: Date, required: true },
-  used: { type: Boolean, default: false }
-})
+  used: { type: Boolean, default: false },
+});
 
-passwordResetSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 })
+passwordResetSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
-export default mongoose.model('PasswordReset', passwordResetSchema)
+export default mongoose.model("PasswordReset", passwordResetSchema);
