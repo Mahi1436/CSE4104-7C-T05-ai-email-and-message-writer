@@ -35,41 +35,64 @@ The backend must allow requests from `http://localhost:5173` (CORS).
 
 To create a production build: `npm run build` (output in `dist/`).
 
+## Pages
+
+| Page | URL | Access |
+|---|---|---|
+| Landing | `/` | Everyone |
+| Registration, Login, Forgot password | `/register`, `/login`, `/forgot-password` | Visitors |
+| Dashboard | `/dashboard` | Logged-in users |
+| Write (AI interaction) | `/write` (`/write?draft=<id>` opens a saved draft) | Logged-in users |
+| Smart Reply | `/smart-reply` | Logged-in users |
+| Proofread | `/proofread` | Logged-in users |
+| History | `/history` | Logged-in users |
+| Profile Settings | `/profile` | Logged-in users |
+| Admin Dashboard | `/admin` | Admin only |
+| Not found | any other URL | Everyone |
+
 ## Folder structure
 
 ```
 frontend/
 ├── public/                 favicon
 ├── src/
-│   ├── api/                axios.js, authApi, profileApi, draftApi, aiApi
+│   ├── api/                axios.js, authApi, profileApi, draftApi, aiApi, adminApi
 │   ├── components/
-│   │   ├── layout/         AuthLayout, AppLayout, Sidebar, PageHeader
-│   │   ├── routes/         ProtectedRoute, GuestRoute
+│   │   ├── layout/         AuthLayout, AppLayout, AdminLayout, Sidebar, PageHeader
+│   │   ├── routes/         ProtectedRoute, GuestRoute, AdminRoute
 │   │   └── ui/             Button, Input, Chip, SegmentedControl, Badge, Card,
 │   │                       Loader, EmptyState, ConfirmDialog, Logo, Avatar
 │   ├── context/            AuthContext
 │   ├── hooks/              useDebounce
 │   ├── pages/              Landing, Register, Login, ForgotPassword, Dashboard,
-│   │                       Write, SmartReply, Proofread, History, Profile
+│   │                       Write, SmartReply, Proofread, History, Profile, NotFound
+│   ├── pages/admin/        AdminDashboard
 │   ├── utils/              storage, validators, format, options
 │   ├── App.jsx             routes
 │   └── main.jsx
 ├── tailwind.config.js
+├── vercel.json             single-page app routing for Vercel
 └── vite.config.js
 ```
 
-## Progress
+## Features
 
-- [x] Project setup, theme and reusable components
-- [x] Landing page
-- [x] Registration, login and forgot password with form validation
-- [x] JWT authentication, protected routes and session expiry handling
-- [x] App layout with sidebar, mobile menu and bottom navigation
-- [x] Dashboard with draft summary from the backend
-- [x] Write, Smart Reply and Proofread pages (AI responses connected in Week 08)
-- [x] Draft history with search, filter, open, copy and delete
-- [x] Profile settings and delete all history
-- [ ] Admin dashboard
+- **Authentication:** registration, login, logout and forgot password. The JWT token is saved
+  and added to every request. Expired sessions log the user out automatically.
+- **Protected routes:** visitors are sent to the login page, normal users cannot open the admin page.
+- **Form validation:** required fields, email format, password rules and clear error messages.
+- **Responsive design:** sidebar on desktop, menu drawer on tablet, bottom navigation on mobile.
+- **User experience:** loading indicators, success and error messages, empty states and
+  confirmation dialogs before deleting.
+- **AI pages:** Write, Smart Reply and Proofread send requests to the backend. Until the Gemini
+  API is connected (Week 08), the backend answers `501` and the page shows a “coming soon”
+  message. Users can still write and save messages themselves.
+
+## Deployment (Vercel)
+
+1. Import the repository in Vercel and set the root directory to `frontend`.
+2. Add the environment variable `VITE_API_URL` with the live backend URL.
+3. `vercel.json` makes page refreshes work on every route.
 
 ## Expected backend responses
 
@@ -97,6 +120,10 @@ express-validator errors can be returned as `errors: [{ "path": "email", "msg": 
 
 Note: the `title` field was added to drafts so History can show a title for short messages
 that have no subject.
+| `GET /admin/stats?range=today\|7d\|30d` | `{ stats: { totalUsers, newUsers, messagesGenerated, activeUsers, failedRequests, failedRate, daily: [ { label, count } ], featureUsage: { write, reply, proofread } } }` |
+| `GET /admin/users?search=` | `{ users: [ { _id, fullName, email, role, status, createdAt, messageCount } ] }` |
+| `PATCH /admin/users/:id/status` `{ status }` | `{ success: true }` |
+| `DELETE /admin/users/:id` | `{ success: true }` |
 
 ## Team
 
