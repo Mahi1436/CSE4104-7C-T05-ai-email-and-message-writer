@@ -1,8 +1,10 @@
-# ✨ AI Email and Message Writer
-
 <div align="center">
 
-### 🤖 Write Smarter. Communicate Better.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=180&section=header&text=AI%20Email%20and%20Message%20Writer&fontSize=32&fontAlignY=38&animation=fadeIn&fontColor=ffffff" width="100%"/>
+
+<a href="https://readme-typing-svg.demolab.com">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=8E75FF&center=true&vCenter=true&width=650&lines=Write+Smarter.+Communicate+Better.;Powered+by+Google+Gemini+AI;Your+Smart+AI+Writing+Assistant" alt="Typing SVG"/>
+</a>
 
 **An AI-powered web application that helps users generate professional emails and messages quickly and effortlessly using Google Gemini AI.**
 
@@ -268,21 +270,34 @@ CSE4104-7C-T05-ai-email-and-message-writer/
 ├── 📁 frontend/
 │   ├── public/
 │   ├── src/
+│   │   ├── api/
 │   │   ├── assets/
 │   │   ├── components/
-│   │   ├── pages/
 │   │   ├── context/
-│   │   ├── services/
 │   │   ├── hooks/
+│   │   ├── pages/
+│   │   ├── utils/
+│   │   ├── App.css
 │   │   ├── App.jsx
+│   │   ├── index.css
 │   │   └── main.jsx
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── README.md
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package-lock.json
 │   ├── package.json
-│   └── .env
+│   ├── postcss.config.js
+│   ├── tailwind.config.js
+│   ├── vercel.json
+│   └── vite.config.js
 │
 ├── 📁 postman/
 │
 ├── .gitignore
 ├── IMPLEMENTATION.md
+├── backend.md
 └── README.md
 ```
 
@@ -527,7 +542,7 @@ For detailed implementation planning, see `IMPLEMENTATION.md`.
 
 <div align="center">
 
----
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=120&section=footer&animation=fadeIn" width="100%"/>
 
 ### 💙 Developed with passion for innovation and AI.
 
