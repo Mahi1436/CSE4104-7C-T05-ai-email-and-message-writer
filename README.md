@@ -1,3 +1,4 @@
+
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=180&section=header&text=AI%20Email%20and%20Message%20Writer&fontSize=32&fontAlignY=38&animation=fadeIn&fontColor=ffffff" width="100%"/>
@@ -67,7 +68,7 @@ The main objectives of this project are:
 
 ## 🚀 4. Features
 
-The application will provide the following features:
+The application provides AI-powered writing tools along with account and draft management features.
 
 ### 🔐 4.1 User Authentication
 
@@ -81,10 +82,11 @@ The application will provide the following features:
 - Generate complete emails and short messages from simple ideas.
 - Support both Email and Short Message generation.
 - Automatically generate appropriate email subjects and message bodies.
-- Allow users to edit generated content before copying.
+- Allow users to edit generated content before copying or saving.
 - Copy generated messages with one click.
 - Regenerate messages to receive alternative versions.
 - Support ideas of up to 1000 characters.
+- Accept English, Bangla, and Banglish input.
 
 ### 🎛️ 4.3 Purpose, Tone, and Length Options
 
@@ -115,7 +117,7 @@ Users can customize generated messages according to their communication needs.
 
 ### ⚡ 4.4 Quick Refine
 
-Users can improve generated messages using one-click options:
+Users can improve an existing draft using one-click AI options:
 
 - ✂️ Make Shorter
 - 🎩 More Formal
@@ -124,10 +126,10 @@ Users can improve generated messages using one-click options:
 
 ### 💬 4.5 Smart Reply
 
-- Users can paste a received email or message.
-- Select their preferred reply tone.
-- Generate 2–3 different reply suggestions.
-- Select, edit, and copy suitable replies.
+- Paste a received email or message.
+- Select the preferred reply tone.
+- Generate three different reply suggestions.
+- Select, edit, and copy a suitable reply.
 
 ### 🧠 4.6 AI Proofreading
 
@@ -138,13 +140,13 @@ Users can improve generated messages using one-click options:
   - Fix and Improve
   - Rewrite Professionally
 - Highlight changes in corrected text.
-- Display a list of changes made to the original text.
+- Display each detected change with a reason.
 
 ### 🌏 4.7 Bangla and Banglish Input Support
 
 - Allow users to express their ideas in Bangla or Banglish.
 - Convert Bangla and Banglish input into polished English emails or messages.
-- Help users who are not confident writing in English.
+- Follow the profile's output-language preference where applicable.
 
 ### 📚 4.8 Draft History
 
@@ -173,6 +175,25 @@ Users can improve generated messages using one-click options:
 - Monitor system activities and AI usage.
 
 > 🔒 **Privacy:** Administrators can view usage statistics and counts but cannot read users' private message content.
+
+### 🤖 4.11 AI Integration Details
+
+- **AI Platform:** Google Gemini API.
+- **Node.js SDK:** `@google/genai` (official Google Gen AI SDK).
+- **Default model:** `gemini-3.5-flash-lite`, configurable through `GEMINI_MODEL`.
+- **Response format:** JSON mode for structured AI responses.
+- **AI endpoints:**
+  - `POST /api/ai/generate` — generates an email or short message.
+  - `POST /api/ai/refine` — shortens, formalizes, makes a draft friendlier, or fixes grammar.
+  - `POST /api/ai/reply` — generates three suggested replies.
+  - `POST /api/ai/proofread` — corrects text and returns changes with reasons.
+- AI endpoints are protected by the user's login token.
+- Input is validated on the backend, with a maximum input length of 1000 characters.
+- Gemini requests use a timeout and retry handling for temporary failures.
+- AI output is parsed and checked for empty or duplicate results before it is returned.
+- AI requests are recorded as successful or failed in `AIRequestLog`.
+- Generated results can be edited, copied, and saved to draft history.
+- Automated AI tests: 22 tests passed; a live test with a Gemini API key was completed.
 
 ---
 
@@ -216,40 +237,60 @@ The project will use modern web technologies and AI integration tools to develop
 
 ## 📂 6. Repository Structure
 
-The project follows a modular structure with separate frontend and backend directories to maintain clean, organized, and manageable code.
+The project follows a modular structure with separate AI, backend, frontend, diagrams, documents, and screenshots directories.
 
 ```text
 CSE4104-7C-T05-ai-email-and-message-writer/
 │
+├── 📁 ai/
+│   ├── README.md
+│   ├── TEST_PLAN.md
+│   └── prompts.md
+│
 ├── 📁 backend/
-│   ├── src/
-│   │   ├── controllers/
+│   ├── 📁 src/
+│   │   ├── 📁 ai/
+│   │   │   ├── errors.js
+│   │   │   ├── gemini.js
+│   │   │   ├── outputParser.js
+│   │   │   ├── prompts.js
+│   │   │   └── validators.js
+│   │   │
+│   │   ├── 📁 config/
+│   │   │   └── db.js
+│   │   │
+│   │   ├── 📁 controllers/
 │   │   │   ├── ai.controller.js
 │   │   │   ├── auth.controller.js
 │   │   │   ├── draft.controller.js
 │   │   │   ├── health.controller.js
 │   │   │   └── profile.controller.js
 │   │   │
-│   │   ├── middlewares/
+│   │   ├── 📁 middlewares/
 │   │   │   └── auth.middleware.js
 │   │   │
-│   │   ├── models/
+│   │   ├── 📁 models/
 │   │   │   ├── AIRequestLog.js
 │   │   │   ├── Draft.js
 │   │   │   ├── PasswordReset.js
 │   │   │   ├── Profile.js
 │   │   │   └── User.js
 │   │   │
-│   │   └── routes/
-│   │       ├── admin.routes.js
-│   │       ├── ai.routes.js
-│   │       ├── auth.routes.js
-│   │       ├── draft.routes.js
-│   │       ├── health.routes.js
-│   │       └── profile.routes.js
+│   │   ├── 📁 routes/
+│   │   │   ├── admin.routes.js
+│   │   │   ├── ai.routes.js
+│   │   │   ├── auth.routes.js
+│   │   │   ├── draft.routes.js
+│   │   │   ├── health.routes.js
+│   │   │   └── profile.routes.js
+│   │   │
+│   │   └── index.js
 │   │
-│   ├── index.js
-│   └── .env
+│   ├── 📁 test/
+│   │   └── ai.test.js
+│   ├── .env.example
+│   ├── package-lock.json
+│   └── package.json
 │
 ├── 📁 diagrams/
 │   ├── CSE4104-7C-T05_AIWorkflow.pdf
@@ -259,28 +300,18 @@ CSE4104-7C-T05-ai-email-and-message-writer/
 │   └── CSE4104-7C-T05_UseCaseDiagram.pdf
 │
 ├── 📁 documents/
-│   ├── CSE4104-7C-T05_Proposal.pdf
-│   ├── CSE4104-7C-T05_SRS.pdf
-│   ├── CSE4104-7C-T05_SystemDesign .pdf
-│   ├── CSE4104-7C-T05_UIDesign.pdf
+│   ├── CSE4104-7C-T05_AIIntegrationReport.pdf
+│   ├── CSE4104-7C-T05_APICollection.json
 │   ├── CSE4104-7C-T05_BackendProgress.pdf
 │   ├── CSE4104-7C-T05_DatabaseDesign.pdf
-│   └── CSE4104-7C-T05_APICollection.json
+│   ├── CSE4104-7C-T05_Proposal.pdf
+│   ├── CSE4104-7C-T05_SRS.pdf
+│   ├── CSE4104-7C-T05_SystemDesign.pdf
+│   └── CSE4104-7C-T05_UIDesign.pdf
 │
 ├── 📁 frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── api/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── hooks/
-│   │   ├── pages/
-│   │   ├── utils/
-│   │   ├── App.css
-│   │   ├── App.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
+│   ├── 📁 public/
+│   ├── 📁 src/
 │   ├── .env.example
 │   ├── .gitignore
 │   ├── README.md
@@ -293,15 +324,22 @@ CSE4104-7C-T05-ai-email-and-message-writer/
 │   ├── vercel.json
 │   └── vite.config.js
 │
-├── 📁 postman/
+├── 📁 screenshots/
+│   ├── .gitkeep
+│   ├── 01_ai_writer_banglish.png
+│   ├── 02_quick_refine.png
+│   ├── 03_smart_reply.png
+│   ├── 04_ai_proofreading.png
+│   └── 05_backend_integration.png
 │
 ├── .gitignore
 ├── IMPLEMENTATION.md
+├── README.md
 ├── backend.md
-└── README.md
+└── postman
 ```
 
-> 📝 **Note:** The structure may evolve as new features and development requirements are introduced.
+> 📝 **Note:** The repository structure above reflects the folders and files visible in the current project screenshots.
 
 ---
 
@@ -496,6 +534,7 @@ All official project documents are available in the `documents/` folder.
 | [🎨 UI/UX Design Document](documents/CSE4104-7C-T05_UIDesign.pdf) | PDF |
 | [⚙️ Backend Progress Report](documents/CSE4104-7C-T05_BackendProgress.pdf) | PDF |
 | [🗄️ Database Design Document](documents/CSE4104-7C-T05_DatabaseDesign.pdf) | PDF |
+| [🤖 AI Integration Report](documents/CSE4104-7C-T05_AIIntegrationReport.pdf) | PDF |
 | [🧪 Postman API Collection](documents/CSE4104-7C-T05_APICollection.json) | JSON |
 
 ---
