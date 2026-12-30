@@ -2,7 +2,7 @@ import { GoogleGenAI } from '@google/genai';
 import { AIError, AI_ERROR, classifyError } from './errors.js';
 
 // The only file that talks to Google Gemini. The API key is read from the environment, never from the code.
-const DEFAULT_MODEL = 'gemini-2.5-flash';
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const DEFAULT_TIMEOUT_MS = 45000;
 const MAX_ATTEMPTS = 3;
 
